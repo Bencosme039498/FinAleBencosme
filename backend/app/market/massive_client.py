@@ -10,6 +10,7 @@ from massive.rest.models import SnapshotMarketType
 
 from .cache import PriceCache
 from .interface import MarketDataSource
+from .tickers import normalize_ticker
 
 logger = logging.getLogger(__name__)
 
@@ -64,13 +65,13 @@ class MassiveDataSource(MarketDataSource):
         logger.info("Massive poller stopped")
 
     async def add_ticker(self, ticker: str) -> None:
-        ticker = ticker.upper().strip()
+        ticker = normalize_ticker(ticker)
         if ticker not in self._tickers:
             self._tickers.append(ticker)
             logger.info("Massive: added ticker %s (will appear on next poll)", ticker)
 
     async def remove_ticker(self, ticker: str) -> None:
-        ticker = ticker.upper().strip()
+        ticker = normalize_ticker(ticker)
         self._tickers = [t for t in self._tickers if t != ticker]
         self._cache.remove(ticker)
         logger.info("Massive: removed ticker %s", ticker)
@@ -97,22 +98,21 @@ class MassiveDataSource(MarketDataSource):
             snapshots = await asyncio.to_thread(self._fetch_snapshots)
             processed = 0
             for snap in snapshots:
-                try:
-                    price = snap.last_trade.price
-                    # Massive timestamps are Unix milliseconds → convert to seconds
-                    timestamp = snap.last_trade.timestamp / 1000.0
-                    self._cache.update(
-                        ticker=snap.ticker,
-                        price=price,
-                        timestamp=timestamp,
-                    )
-                    processed += 1
-                except (AttributeError, TypeError) as e:
+                extracted = _extract_price(snap)
+                if extracted is None:
                     logger.warning(
-                        "Skipping snapshot for %s: %s",
+                        "Skipping snapshot for %s: no usable price",
                         getattr(snap, "ticker", "???"),
-                        e,
                     )
+                    continue
+                price, timestamp, session_open = extracted
+                self._cache.update(
+                    ticker=snap.ticker,
+                    price=price,
+                    timestamp=timestamp,
+                    session_open=session_open,
+                )
+                processed += 1
             logger.debug("Massive poll: updated %d/%d tickers", processed, len(self._tickers))
 
         except Exception as e:
@@ -126,3 +126,36 @@ class MassiveDataSource(MarketDataSource):
             market_type=SnapshotMarketType.STOCKS,
             tickers=self._tickers,
         )
+
+
+def _positive(value) -> float | None:
+    """Return value as a float if it is a positive int/float, else None."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value) if value > 0 else None
+
+
+def _extract_price(snap) -> tuple[float, float | None, float | None] | None:
+    """Pick (price, timestamp_seconds, session_open) from a Massive snapshot.
+
+    Price falls back from the last trade to today's close to the previous
+    day's close, so a ticker still gets a price when the market is closed.
+    The previous day's close is used as the session reference price when
+    available. Returns None if no usable price exists.
+    """
+    last_trade = getattr(snap, "last_trade", None)
+    day = getattr(snap, "day", None)
+    prev_day = getattr(snap, "prev_day", None)
+
+    session_open = _positive(getattr(prev_day, "close", None))
+    price = _positive(getattr(last_trade, "price", None))
+    timestamp = None
+    if price is not None:
+        raw_ts = getattr(last_trade, "timestamp", None)
+        if isinstance(raw_ts, (int, float)) and raw_ts > 0:
+            timestamp = raw_ts / 1000.0  # Massive timestamps are Unix milliseconds
+    else:
+        price = _positive(getattr(day, "close", None)) or session_open
+    if price is None:
+        return None
+    return price, timestamp, session_open

@@ -1,61 +1,66 @@
 # FinAlly — AI Trading Workstation
 
-A visually stunning AI-powered trading workstation that streams live market data, simulates portfolio trading, and integrates an LLM chat assistant that can analyze positions and execute trades via natural language.
+A Bloomberg-style trading terminal with an AI copilot. It streams live prices, runs a simulated $10,000 portfolio, and includes a chat assistant that can analyze your positions and place trades for you.
 
-Built entirely by coding agents as a capstone project for an agentic AI coding course.
+This is the capstone project for an agentic AI coding course. Coding agents build the whole app and coordinate through the docs in `planning/`.
 
 ## Features
 
-- **Live price streaming** via SSE with green/red flash animations
-- **Simulated portfolio** — $10k virtual cash, market orders, instant fills
-- **Portfolio visualizations** — heatmap (treemap), P&L chart, positions table
-- **AI chat assistant** — analyzes holdings, suggests and auto-executes trades
-- **Watchlist management** — track tickers manually or via AI
-- **Dark terminal aesthetic** — Bloomberg-inspired, data-dense layout
+- Live price streaming over SSE, with green/red flashes and sparklines
+- Market orders on a simulated portfolio, with a positions table, P&L chart and heatmap
+- AI chat (LiteLLM → OpenRouter → Cerebras) that can execute trades and manage the watchlist
+- Built-in market simulator by default, or real data from the Massive (Polygon.io) API
 
-## Architecture
+## Stack
 
-Single Docker container serving everything on port 8000:
-
-- **Frontend**: Next.js (static export) with TypeScript and Tailwind CSS
-- **Backend**: FastAPI (Python/uv) with SSE streaming
-- **Database**: SQLite with lazy initialization
-- **AI**: LiteLLM → OpenRouter (Cerebras inference) with structured outputs
-- **Market data**: Built-in GBM simulator (default) or Massive API (optional)
+| Layer | Tech |
+|---|---|
+| Frontend | Next.js + TypeScript (static export), Tailwind, Lightweight Charts |
+| Backend | FastAPI (Python 3.12, `uv`), SSE |
+| Database | SQLite (`db/finally.db`) |
+| Deployment | Single Docker container on port 8000 |
 
 ## Quick Start
 
 ```bash
-# Clone and configure
-cp .env.example .env
-# Add your OPENROUTER_API_KEY to .env
-
-# Run with Docker
-docker build -t finally .
-docker run -v finally-data:/app/db -p 8000:8000 --env-file .env finally
-
-# Open http://localhost:8000
+cp .env.example .env          # add OPENROUTER_API_KEY, or set LLM_MOCK=true
+./scripts/start_mac.sh        # Windows: .\scripts\start_windows.ps1
 ```
 
-## Environment Variables
+Then open http://localhost:8000.
 
-| Variable | Required | Description |
-|---|---|---|
-| `OPENROUTER_API_KEY` | Yes | OpenRouter API key for AI chat |
-| `MASSIVE_API_KEY` | No | Massive (Polygon.io) key for real market data; omit to use simulator |
-| `LLM_MOCK` | No | Set `true` for deterministic mock LLM responses (testing) |
+### Backend development
 
-## Project Structure
+```bash
+cd backend
+uv sync --extra dev
+uv run pytest
+uv run python market_data_demo.py   # terminal demo of the price simulator
+```
+
+## Configuration
+
+| Variable | Purpose |
+|---|---|
+| `OPENROUTER_API_KEY` | Required for AI chat |
+| `MASSIVE_API_KEY` | Optional. Uses real market data instead of the simulator |
+| `LLM_MOCK` | `true` returns deterministic mock chat replies (for tests) |
+| `DB_PATH` | Optional. Path to the SQLite file |
+
+## Project Layout
 
 ```
-finally/
-├── frontend/    # Next.js static export
-├── backend/     # FastAPI uv project
-├── planning/    # Project documentation and agent contracts
-├── test/        # Playwright E2E tests
-├── db/          # SQLite volume mount (runtime)
-└── scripts/     # Start/stop helpers
+backend/    FastAPI app (market data, portfolio, chat)
+frontend/   Next.js app
+planning/   Spec (PLAN.md) and agent docs
+scripts/    Docker start/stop scripts
+test/       Playwright E2E tests
+db/         SQLite volume mount
 ```
+
+## Status
+
+The market data layer is built and tested. The API routes, frontend, Docker setup and E2E tests are still in progress. See [`planning/PLAN.md`](planning/PLAN.md) for the full spec.
 
 ## License
 

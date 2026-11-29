@@ -102,3 +102,14 @@ await source.remove_ticker("GOOGL")
 # Shutdown
 await source.stop()
 ```
+
+## Update — 2026-11-27 (post-review)
+
+Changes from the `planning/REVIEW.md` findings (101 tests passing):
+
+- `PriceUpdate.session_open` + `daily_change` / `daily_change_percent`; `PriceCache.update(..., session_open=None)` keeps the first price as the session baseline
+- `PriceCache.remove()` bumps `version`; SSE sends every change, including an empty `{}`
+- `tickers.py` — `normalize_ticker()` / `validate_ticker()` / `InvalidTickerError`, used by both sources
+- `tracker.py` — `MarketTracker`, the single owner of the tracked set (watchlist ∪ held positions)
+- Massive price fallback: last trade → today's close → previous close (previous close = session baseline)
+- `create_stream_router()` builds a fresh router per call
