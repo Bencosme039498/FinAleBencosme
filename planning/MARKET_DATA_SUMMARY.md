@@ -113,3 +113,7 @@ Changes from the `planning/REVIEW.md` findings (101 tests passing):
 - `tracker.py` — `MarketTracker`, the single owner of the tracked set (watchlist ∪ held positions)
 - Massive price fallback: last trade → today's close → previous close (previous close = session baseline)
 - `create_stream_router()` builds a fresh router per call
+
+## Update — 2026-11-30 (issue #2 audit)
+
+Audited the market data backend against `planning/` (Massive client, `MarketDataSource` interface, GBM simulator, cache, tracker, SSE). No functional gaps found. Added `backend/tests/market/test_stream.py` (6 tests) covering the SSE generator and router; `stream.py` coverage rose from 44% to 94%. Total: 107 tests passing, overall coverage 94%, ruff clean.
