@@ -14,7 +14,7 @@ from app.market import (
     validate_ticker,
 )
 from app.market.interface import MarketDataSource
-from app.market.massive_client import _extract_price
+from app.market.massive_client import _extract_price, _to_epoch_seconds
 from app.market.simulator import SimulatorDataSource
 
 
@@ -175,6 +175,43 @@ class TestMassiveExtraction:
 
     def test_no_price(self):
         assert _extract_price(SimpleNamespace(last_trade=None, day=None, prev_day=None)) is None
+
+    def test_real_sdk_snapshot_uses_sip_timestamp_nanoseconds(self):
+        """The real SDK maps lastTrade.t (nanoseconds) to sip_timestamp."""
+        from massive.rest.models.snapshot import TickerSnapshot
+
+        snap = TickerSnapshot.from_dict(
+            {
+                "ticker": "AAPL",
+                "lastTrade": {"p": 191.0, "s": 100, "t": 1_700_000_000_123_456_789},
+                "day": {"c": 190.0},
+                "prevDay": {"c": 185.0},
+            }
+        )
+        price, ts, session_open = _extract_price(snap)
+        assert (price, session_open) == (191.0, 185.0)
+        assert ts == pytest.approx(1_700_000_000.123456789)
+
+    def test_participant_timestamp_fallback(self):
+        snap = SimpleNamespace(
+            last_trade=SimpleNamespace(
+                price=191.0, sip_timestamp=None, participant_timestamp=1_700_000_000_000_000_000
+            ),
+            day=None,
+            prev_day=None,
+        )
+        assert _extract_price(snap) == (191.0, 1_700_000_000.0, None)
+
+    @pytest.mark.parametrize(
+        "raw",
+        [1_700_000_000, 1_700_000_000_000, 1_700_000_000_000_000, 1_700_000_000_000_000_000],
+    )
+    def test_timestamp_units_normalized_to_seconds(self, raw):
+        assert _to_epoch_seconds(raw) == pytest.approx(1_700_000_000.0)
+
+    @pytest.mark.parametrize("raw", [None, 0, -5, True, "1700000000"])
+    def test_invalid_timestamps_ignored(self, raw):
+        assert _to_epoch_seconds(raw) is None
 
 
 def test_stream_router_factory_creates_fresh_router():
