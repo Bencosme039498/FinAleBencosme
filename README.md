@@ -22,21 +22,25 @@ This is the capstone project for an agentic AI coding course. Coding agents buil
 
 ## Quick Start
 
+Only the market data backend works so far. You can run its tests and a live terminal demo:
+
+```bash
+cd backend
+uv sync --extra dev                 # Windows: uv sync --python 3.13 --extra dev
+uv run --extra dev pytest
+uv run python market_data_demo.py   # terminal demo of the price simulator
+```
+
+### Full app (planned, not built yet)
+
+Once the API, frontend and Docker setup are built, the app will start with:
+
 ```bash
 cp .env.example .env          # add OPENROUTER_API_KEY, or set LLM_MOCK=true
 ./scripts/start_mac.sh        # Windows: .\scripts\start_windows.ps1
 ```
 
-Then open http://localhost:8000.
-
-### Backend development
-
-```bash
-cd backend
-uv sync --extra dev
-uv run pytest
-uv run python market_data_demo.py   # terminal demo of the price simulator
-```
+and be served at http://localhost:8000. The `scripts/`, `frontend/`, `Dockerfile` and FastAPI entrypoint don't exist yet.
 
 ## Configuration
 
@@ -51,10 +55,10 @@ uv run python market_data_demo.py   # terminal demo of the price simulator
 
 ```
 backend/    FastAPI app (market data, portfolio, chat)
-frontend/   Next.js app
+frontend/   Next.js app (planned)
 planning/   Spec (PLAN.md) and agent docs
-scripts/    Docker start/stop scripts
-test/       Playwright E2E tests
+scripts/    Docker start/stop scripts (planned)
+test/       Playwright E2E tests (planned)
 db/         SQLite volume mount
 ```
 

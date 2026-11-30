@@ -41,3 +41,15 @@
 - Reran with `UV_CACHE_DIR` inside the workspace: `uv run pytest` passed, 101 tests.
 - `uv run ruff check .` passed.
 - `git diff --check HEAD` passed, with only Git's existing line-ending/global-ignore warnings.
+
+## Resolution (2026-11-30)
+
+| Finding | Resolution |
+|---|---|
+| Massive trade timestamps dropped | `_trade_timestamp()` in `massive_client.py` reads `sip_timestamp`, then `participant_timestamp`, then `timestamp`. `_to_epoch_seconds()` infers the unit from magnitude, because the snapshot's `lastTrade.t` is **nanoseconds**, not milliseconds: renaming the field alone would have produced timestamps 10^6× too large. New tests build a real `TickerSnapshot.from_dict(...)` and cover the s/ms/µs/ns units and invalid values. |
+| Shared Stop hook runs Codex | Removed from the tracked `.claude/settings.json`. The hook is still available opt-in through the `independent-reviewer` plugin, which only runs for people who install it. |
+| README Quick Start points to missing files | Quick Start now lists only the working backend commands. The Docker start scripts moved to a "Full app (planned, not built yet)" section, and the unbuilt directories are labeled "planned". |
+| Plugin config moved to an untracked file | `enabledPlugins` (frontend-design, context7, playwright) restored in the tracked `.claude/settings.json`. `.claude/settings.local.json` added to `.gitignore`. |
+| Archived review §3.4 (`version` read without the lock) | `PriceCache.version` now reads under `self._lock`. The other archived items were already fixed. |
+
+Verification: `uv run --extra dev pytest`: 112 passed (was 101). `ruff check app tests`: clean.

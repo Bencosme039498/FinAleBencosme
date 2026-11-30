@@ -135,6 +135,34 @@ def _positive(value) -> float | None:
     return float(value) if value > 0 else None
 
 
+def _to_epoch_seconds(raw) -> float | None:
+    """Convert a Unix timestamp in s, ms, us or ns to float seconds.
+
+    The unit is inferred from magnitude: Massive's snapshot ``lastTrade.t``
+    (``sip_timestamp``) is nanoseconds, while other endpoints use milliseconds.
+    """
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)) or raw <= 0:
+        return None
+    for divisor in (1.0, 1e3, 1e6, 1e9):
+        seconds = raw / divisor
+        if seconds < 1e11:  # anything below year ~5100 is plausible seconds
+            return seconds
+    return None
+
+
+def _trade_timestamp(last_trade) -> float | None:
+    """Exchange time of the last trade, in seconds, or None.
+
+    The SDK's ``LastTrade`` exposes ``sip_timestamp`` / ``participant_timestamp``;
+    ``timestamp`` is kept as a fallback for older or hand-built objects.
+    """
+    for attr in ("sip_timestamp", "participant_timestamp", "timestamp"):
+        seconds = _to_epoch_seconds(getattr(last_trade, attr, None))
+        if seconds is not None:
+            return seconds
+    return None
+
+
 def _extract_price(snap) -> tuple[float, float | None, float | None] | None:
     """Pick (price, timestamp_seconds, session_open) from a Massive snapshot.
 
@@ -151,9 +179,7 @@ def _extract_price(snap) -> tuple[float, float | None, float | None] | None:
     price = _positive(getattr(last_trade, "price", None))
     timestamp = None
     if price is not None:
-        raw_ts = getattr(last_trade, "timestamp", None)
-        if isinstance(raw_ts, (int, float)) and raw_ts > 0:
-            timestamp = raw_ts / 1000.0  # Massive timestamps are Unix milliseconds
+        timestamp = _trade_timestamp(last_trade)
     else:
         price = _positive(getattr(day, "close", None)) or session_open
     if price is None:
