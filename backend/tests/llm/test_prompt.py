@@ -65,7 +65,7 @@ def test_context_empty_portfolio():
 
 
 def test_system_prompt_persona_and_requested_wording():
-    assert "FinAlly" in SYSTEM_PROMPT
+    assert "FinAle Bencosme" in SYSTEM_PROMPT
     assert "Placing an order" in SYSTEM_PROMPT
     assert "concise" in SYSTEM_PROMPT.lower()
 

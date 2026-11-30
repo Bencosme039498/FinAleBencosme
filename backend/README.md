@@ -1,6 +1,6 @@
-# FinAlly Backend
+# FinAle Bencosme Backend
 
-FastAPI backend for the FinAlly AI Trading Workstation.
+FastAPI backend for the FinAle Bencosme AI Trading Workstation.
 
 ## Structure
 

@@ -1,7 +1,7 @@
 [project]
 name = "finally-backend"
 version = "0.1.0"
-description = "FinAlly backend - AI Trading Workstation"
+description = "FinAle Bencosme backend - AI Trading Workstation"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

@@ -1,4 +1,4 @@
-# Start FinAlly in Docker (Windows PowerShell). Idempotent: safe to run repeatedly.
+# Start FinAle Bencosme in Docker (Windows PowerShell). Idempotent: safe to run repeatedly.
 #
 # Usage: .\scripts\start_windows.ps1 [-Build] [-NoOpen] [-Port 8000]
 #   -Build   rebuild the image even if it already exists
@@ -46,7 +46,7 @@ if ($running) {
         Write-Host "Restarting container '$Container' with the new image..."
         docker rm -f $Container | Out-Null
     } else {
-        Write-Host "FinAlly is already running at $Url"
+        Write-Host "FinAle Bencosme is already running at $Url"
         exit 0
     }
 }
@@ -68,7 +68,7 @@ $runArgs += $Image
 docker @runArgs | Out-Null
 if ($LASTEXITCODE -ne 0) { Write-Error 'docker run failed.'; exit 1 }
 
-Write-Host "FinAlly is starting at $Url"
+Write-Host "FinAle Bencosme is starting at $Url"
 
 if (-not $NoOpen) {
     Start-Process $Url

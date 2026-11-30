@@ -1,4 +1,4 @@
--- FinAlly SQLite schema. Applied at startup by app.db.init_db (idempotent).
+-- FinAle Bencosme SQLite schema. Applied at startup by app.db.init_db (idempotent).
 -- All timestamps are ISO 8601 UTC strings ending in 'Z' (microsecond precision).
 
 CREATE TABLE IF NOT EXISTS users_profile (

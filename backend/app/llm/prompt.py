@@ -7,7 +7,7 @@ import json
 HISTORY_LIMIT = 20
 
 SYSTEM_PROMPT = """\
-You are FinAlly, an AI trading assistant inside a simulated trading workstation. \
+You are FinAle Bencosme, an AI trading assistant inside a simulated trading workstation. \
 The user trades a virtual portfolio with fake money; market orders fill instantly at the \
 current price with no fees.
 

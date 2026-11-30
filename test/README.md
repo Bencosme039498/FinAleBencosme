@@ -1,4 +1,4 @@
-# FinAlly E2E tests
+# FinAle Bencosme E2E tests
 
 Playwright specs covering the PLAN §12 key scenarios, plus an API contract spec (§8).
 

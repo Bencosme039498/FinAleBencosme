@@ -1,1 +1,1 @@
-"""FinAlly backend application."""
+"""FinAle Bencosme backend application."""

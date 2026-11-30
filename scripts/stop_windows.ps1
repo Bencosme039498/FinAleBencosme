@@ -1,4 +1,4 @@
-# Stop and remove the FinAlly container (Windows PowerShell). Idempotent.
+# Stop and remove the FinAle Bencosme container (Windows PowerShell). Idempotent.
 # The 'finally-data' volume is NOT removed, so your portfolio persists.
 
 $Container = 'finally'
@@ -6,7 +6,7 @@ $Container = 'finally'
 $existing = docker ps -aq -f "name=^$Container$"
 if ($existing) {
     docker rm -f $Container | Out-Null
-    Write-Host "FinAlly stopped. Data is kept in the 'finally-data' volume."
+    Write-Host "FinAle Bencosme stopped. Data is kept in the 'finally-data' volume."
 } else {
-    Write-Host 'FinAlly is not running.'
+    Write-Host 'FinAle Bencosme is not running.'
 }

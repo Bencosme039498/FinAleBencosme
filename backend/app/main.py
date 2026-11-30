@@ -70,7 +70,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="FinAlly", lifespan=lifespan)
+    app = FastAPI(title="FinAle Bencosme", lifespan=lifespan)
     app.state.price_cache = PriceCache()
     install_error_handlers(app)
 

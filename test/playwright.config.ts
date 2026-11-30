@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * FinAlly E2E config.
+ * FinAle Bencosme E2E config.
  *
  * - Specs run serially in one worker, in file-name order (01-, 02-, ...).
  *   01-fresh-start must run first against a freshly seeded database; every

@@ -2,7 +2,7 @@
   "name": "finally-e2e",
   "private": true,
   "version": "0.0.0",
-  "description": "Playwright end-to-end tests for FinAlly",
+  "description": "Playwright end-to-end tests for FinAle Bencosme",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",

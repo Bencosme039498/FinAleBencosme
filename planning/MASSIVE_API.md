@@ -1,12 +1,12 @@
 # Massive API Reference (formerly Polygon.io)
 
-Research notes on the Massive REST API for retrieving **real-time (or delayed) and end-of-day stock prices for many tickers at once**, as used by FinAlly's optional `MassiveDataSource`.
+Research notes on the Massive REST API for retrieving **real-time (or delayed) and end-of-day stock prices for many tickers at once**, as used by FinAle Bencosme's optional `MassiveDataSource`.
 
 Researched 2026-11-29 against:
 - The official docs at `massive.com/docs` (pages listed under [Sources](#sources))
 - The installed Python SDK, `massive` **2.2.0** (`backend/.venv/Lib/site-packages/massive/`). All SDK signatures and model attributes below were read from that source.
 
-> **Most important finding.** The multi-ticker snapshot endpoint (the one FinAlly polls) is **not included in the free Stocks Basic plan**. Basic keys get end-of-day data only: the previous-day bar and the grouped daily summary. See [Plans and data recency](#2-plans-and-data-recency) and [Choosing an endpoint](#5-choosing-an-endpoint-for-finally).
+> **Most important finding.** The multi-ticker snapshot endpoint (the one FinAle Bencosme polls) is **not included in the free Stocks Basic plan**. Basic keys get end-of-day data only: the previous-day bar and the grouped daily summary. See [Plans and data recency](#2-plans-and-data-recency) and [Choosing an endpoint](#5-choosing-an-endpoint-for-finally).
 
 ---
 
@@ -17,10 +17,10 @@ Researched 2026-11-29 against:
 | Company | Massive (Polygon.io rebranded as Massive; existing accounts and keys keep working) |
 | REST base URL | `https://api.massive.com` (SDK default). `https://api.polygon.io` is still served in parallel during the transition |
 | Auth | `Authorization: Bearer <API_KEY>` header (the SDK does this), or `?apiKey=<API_KEY>` query param |
-| Python SDK | `massive` on PyPI (`uv add massive`); FinAlly pins `massive>=1.0.0`, and 2.2.0 is installed |
+| Python SDK | `massive` on PyPI (`uv add massive`); FinAle Bencosme pins `massive>=1.0.0`, and 2.2.0 is installed |
 | SDK env var | `RESTClient()` reads `MASSIVE_API_KEY` automatically if `api_key` is not passed |
 | Response format | JSON. Abbreviated keys (`c`, `o`, `t`, …) that the SDK maps to readable attributes |
-| Ticker case | Case-sensitive. Always send uppercase (FinAlly's `validate_ticker()` guarantees this) |
+| Ticker case | Case-sensitive. Always send uppercase (FinAle Bencosme's `validate_ticker()` guarantees this) |
 
 ---
 
@@ -44,7 +44,7 @@ Grouped-daily history depth: Basic 2 years, Starter 5, Developer 10, Advanced/Bu
 - **Paid plans:** widely reported as unlimited, with a soft recommendation to stay under ~100 req/s.
 - A 429 response means you are over the limit. The SDK retries it automatically (see [Errors](#7-errors-and-retries)).
 
-**FinAlly implication:** a 15-second poll interval is 4 requests/minute, which fits the free tier. But the free tier can't call the snapshot endpoint, so the free-tier path has to use the EOD endpoints (§4.4, §4.5).
+**FinAle Bencosme implication:** a 15-second poll interval is 4 requests/minute, which fits the free tier. But the free tier can't call the snapshot endpoint, so the free-tier path has to use the EOD endpoints (§4.4, §4.5).
 
 ---
 
@@ -69,7 +69,7 @@ client = RESTClient(
 )
 ```
 
-**The client is synchronous** (urllib3). In an asyncio app, call it with `await asyncio.to_thread(...)` so it never blocks the event loop. FinAlly's poller already does this.
+**The client is synchronous** (urllib3). In an asyncio app, call it with `await asyncio.to_thread(...)` so it never blocks the event loop. FinAle Bencosme's poller already does this.
 
 ---
 
@@ -181,7 +181,7 @@ for s in client.list_universal_snapshots(ticker_any_of=["AAPL", "MSFT", "ZZZZ"],
         print(s.ticker, s.session.price, s.session.previous_close, s.market_status)
 ```
 
-A reasonable alternative to §4.1. FinAlly stays on v2 because its shape is stable and already handled.
+A reasonable alternative to §4.1. FinAle Bencosme stays on v2 because its shape is stable and already handled.
 
 ### 4.4 Previous Day Bar: EOD for one ticker (all plans, including free)
 
@@ -235,7 +235,7 @@ print(r.open, r.close, r.pre_market, r.after_hours)
 
 ### 4.7 Aggregates (historical bars)
 
-`GET /v2/aggs/ticker/{ticker}/range/{multiplier}/{timespan}/{from}/{to}`. Not needed for live prices; useful if FinAlly ever back-fills charts.
+`GET /v2/aggs/ticker/{ticker}/range/{multiplier}/{timespan}/{from}/{to}`. Not needed for live prices; useful if FinAle Bencosme ever back-fills charts.
 
 ```python
 for a in client.list_aggs("AAPL", 1, "minute", "2026-11-27", "2026-11-27", limit=50000):
@@ -253,7 +253,7 @@ q = client.get_last_quote("AAPL");  print(q.bid_price, q.ask_price)
 
 ---
 
-## 5. Choosing an endpoint for FinAlly
+## 5. Choosing an endpoint for FinAle Bencosme
 
 | Need | Paid key (Starter+) | Free key (Basic) |
 |---|---|---|

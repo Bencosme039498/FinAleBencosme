@@ -820,7 +820,7 @@ Copying the list also fixes a smaller issue: today the live `self._tickers` list
 
 ### 9.7 Timeline: one paid-plan trading day (ET)
 
-| Time | Snapshot shows | FinAlly shows |
+| Time | Snapshot shows | FinAle Bencosme shows |
 |---|---|---|
 | 00:00–03:30 | Yesterday's session | Yesterday's last trade; daily change vs. day-before close |
 | 03:30 reset | `last_trade`, `min`, `day` zeroed | Previous close, flat (daily 0 %) |

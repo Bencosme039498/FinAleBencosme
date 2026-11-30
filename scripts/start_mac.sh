@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start FinAlly in Docker (macOS/Linux). Idempotent: safe to run repeatedly.
+# Start FinAle Bencosme in Docker (macOS/Linux). Idempotent: safe to run repeatedly.
 #
 # Usage: ./scripts/start_mac.sh [--build] [--no-open]
 #   --build    rebuild the image even if it already exists
@@ -47,7 +47,7 @@ if [[ -n "$(docker ps -q -f "name=^${CONTAINER}$")" ]]; then
     echo "Restarting container '$CONTAINER' with the new image..."
     docker rm -f "$CONTAINER" >/dev/null
   else
-    echo "FinAlly is already running at $URL"
+    echo "FinAle Bencosme is already running at $URL"
     exit 0
   fi
 fi
@@ -71,7 +71,7 @@ docker run -d \
   ${ENV_ARGS[@]+"${ENV_ARGS[@]}"} \
   "$IMAGE" >/dev/null
 
-echo "FinAlly is starting at $URL"
+echo "FinAle Bencosme is starting at $URL"
 
 if [[ "$OPEN" -eq 1 ]]; then
   if command -v open >/dev/null 2>&1; then

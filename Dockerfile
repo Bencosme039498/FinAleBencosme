@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# FinAlly — single-container build: Next.js static export served by FastAPI on port 8000.
+# FinAle Bencosme — single-container build: Next.js static export served by FastAPI on port 8000.
 
 # ---------- Stage 1: build the frontend static export ----------
 FROM node:22-slim AS frontend

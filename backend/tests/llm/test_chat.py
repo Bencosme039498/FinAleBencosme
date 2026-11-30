@@ -135,7 +135,7 @@ async def test_llm_call_parameters_and_context(conn, cache, tracker, live_env, m
     assert kwargs["reasoning_effort"] == "low"
     assert kwargs["response_format"]["json_schema"]["strict"] is True
     messages = kwargs["messages"]
-    assert messages[0]["role"] == "system" and "FinAlly" in messages[0]["content"]
+    assert messages[0]["role"] == "system" and "FinAle Bencosme" in messages[0]["content"]
     assert "Cash: $10,000.00" in messages[1]["content"]
     assert "AAPL: $190.00" in messages[1]["content"]  # watchlist with live price
     assert messages[-1] == {"role": "user", "content": "How am I doing?"}

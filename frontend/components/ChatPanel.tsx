@@ -92,7 +92,7 @@ export function ChatPanel({
           className="flex flex-col items-center gap-2 text-accent hover:text-fg"
         >
           <span className="text-lg leading-none">‹</span>
-          <span className="panel-title text-accent [writing-mode:vertical-rl]">FinAlly AI</span>
+          <span className="panel-title text-accent [writing-mode:vertical-rl]">FinAle Bencosme AI</span>
         </button>
       </aside>
     );
@@ -102,7 +102,7 @@ export function ChatPanel({
     <aside className="panel flex flex-col h-full w-full" aria-label="AI assistant">
       <div className="flex items-center gap-2 px-3 h-8 border-b border-line shrink-0">
         <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-        <h2 className="panel-title text-accent">FinAlly AI</h2>
+        <h2 className="panel-title text-accent">FinAle Bencosme AI</h2>
         <span className="panel-title text-dim">copilot</span>
         <button
           type="button"
@@ -154,7 +154,7 @@ export function ChatPanel({
           data-testid="chat-input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Message FinAlly…"
+          placeholder="Message FinAle Bencosme…"
           aria-label="Chat message"
           className="flex-1 min-w-0 bg-bg border border-line rounded px-2 py-1.5 placeholder:text-dim focus:outline-none focus:border-purple"
         />
@@ -175,7 +175,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
   const isUser = msg.role === "user";
   return (
     <div data-testid="chat-message" data-role={msg.role} className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}>
-      <span className="panel-title text-[9px] mb-0.5 text-dim">{isUser ? "You" : "FinAlly"}</span>
+      <span className="panel-title text-[9px] mb-0.5 text-dim">{isUser ? "You" : "FinAle Bencosme"}</span>
       <div
         className={`max-w-[92%] whitespace-pre-wrap break-words rounded px-2.5 py-1.5 text-[12.5px] leading-relaxed ${
           isUser ? "bg-blue/15 border border-blue/30 text-fg" : "bg-panel-2 border border-line text-fg"

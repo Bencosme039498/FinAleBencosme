@@ -1,6 +1,6 @@
 # Unified Market Data Interface
 
-The Python API every part of the FinAlly backend uses to get stock prices. It works the same whether prices come from the **Massive API** (when `MASSIVE_API_KEY` is set) or the **built-in simulator** (the default).
+The Python API every part of the FinAle Bencosme backend uses to get stock prices. It works the same whether prices come from the **Massive API** (when `MASSIVE_API_KEY` is set) or the **built-in simulator** (the default).
 
 - Status: **implemented** in `backend/app/market/`. This document is the design of record for that code.
 - §8 lists the changes the Massive research (`MASSIVE_API.md`) shows are still needed.

@@ -20,7 +20,7 @@ export function Header({ totalValue, cash, unrealizedPnl, status }: Props) {
     <header className="flex items-center gap-6 border-b border-line bg-panel px-4 h-12 shrink-0">
       <div className="flex items-baseline gap-2">
         <span className="text-[17px] font-semibold tracking-tight">
-          Fin<span className="text-accent">Ally</span>
+          Fin<span className="text-accent">Ale</span> Bencosme
         </span>
         <span className="hidden sm:inline panel-title">AI Trading Workstation</span>
       </div>

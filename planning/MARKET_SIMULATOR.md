@@ -1,6 +1,6 @@
 # Market Simulator
 
-The approach and code structure for FinAlly's built-in price simulator: the default market data source, used whenever `MASSIVE_API_KEY` is not set, and in every test.
+The approach and code structure for FinAle Bencosme's built-in price simulator: the default market data source, used whenever `MASSIVE_API_KEY` is not set, and in every test.
 
 - Status: **implemented** in `backend/app/market/simulator.py` and `seed_prices.py`. It conforms to the `MarketDataSource` contract in `MARKET_INTERFACE.md`.
 

@@ -1,4 +1,4 @@
-# FinAlly — Agent Team Contract
+# FinAle Bencosme — Agent Team Contract
 
 PLAN.md is the product spec. This file fixes **who owns which files** and the **Python interfaces between backend modules**, so agents can work in parallel without editing each other's code. If you need a change in a file you don't own, ask its owner (via the lead) instead of editing it. Dependencies (`litellm`, `python-dotenv`, `pydantic`, `httpx` dev) are already in `backend/pyproject.toml` — do not edit it; ask the lead if you need another package.
 
