@@ -1,4 +1,4 @@
-# FinAlly — AI Trading Workstation
+# FinAle Bencosme — AI Trading Workstation
 
 A Bloomberg-style trading terminal with an AI copilot. It streams live prices, runs a simulated $10,000 portfolio, and includes a chat assistant that can analyze your positions and place trades for you.
 
