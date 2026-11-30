@@ -1,0 +1,50 @@
+# E2E test stack: the app (simulator + mock LLM, fresh DB) plus a Playwright runner.
+#
+#   docker compose -f test/docker-compose.test.yml up --build \
+#     --abort-on-container-exit --exit-code-from playwright
+#   docker compose -f test/docker-compose.test.yml down -v
+#
+# The database lives on a tmpfs, so every `up` starts from a freshly seeded DB.
+# NB: don't name the app service `app` — `.app` is an HSTS-preloaded TLD, so Chromium
+# upgrades http://app:8000 to https and fails with ERR_SSL_PROTOCOL_ERROR.
+name: finally-e2e
+
+services:
+  finally:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      LLM_MOCK: "true"
+      MASSIVE_API_KEY: ""
+      OPENROUTER_API_KEY: ""
+      DB_PATH: /app/db/finally.db
+    tmpfs:
+      - /app/db
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=3)"
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 5s
+
+  playwright:
+    # Keep this tag in lockstep with @playwright/test in test/package.json.
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    depends_on:
+      finally:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://finally:8000
+      CI: "true"
+    working_dir: /e2e
+    volumes:
+      - ./:/e2e
+      # Keep the container's node_modules separate from any host install.
+      - /e2e/node_modules
+    ipc: host
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npx playwright test"]

@@ -22,7 +22,34 @@ This is the capstone project for an agentic AI coding course. Coding agents buil
 
 ## Quick Start
 
-Only the market data backend works so far. You can run its tests and a live terminal demo:
+Requires Docker. Everything runs in one container on port 8000.
+
+```bash
+cp .env.example .env              # set OPENROUTER_API_KEY, or LLM_MOCK=true for offline chat
+./scripts/start_mac.sh            # macOS/Linux
+.\scripts\start_windows.ps1       # Windows PowerShell
+```
+
+Then open http://localhost:8000 (the start script opens it for you).
+
+| Script | What it does |
+|---|---|
+| `start_mac.sh [--build] [--no-open]` / `start_windows.ps1 [-Build] [-NoOpen]` | Builds the `finally` image if it's missing (or when `--build`/`-Build` is passed), then runs the `finally` container with the `finally-data` volume and `.env` |
+| `stop_mac.sh` / `stop_windows.ps1` | Stops and removes the container. The `finally-data` volume (your portfolio) is kept |
+
+Both are safe to run repeatedly. If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process Bypass` first.
+
+Without the scripts:
+
+```bash
+docker build -t finally .
+docker run -d --name finally -v finally-data:/app/db -p 8000:8000 --env-file .env finally
+# or: docker compose up -d --build    /   docker compose down
+```
+
+To start over with a fresh $10,000 portfolio, stop the app and run `docker volume rm finally-data`.
+
+### Backend development
 
 ```bash
 cd backend
@@ -30,17 +57,6 @@ uv sync --extra dev                 # Windows: uv sync --python 3.13 --extra dev
 uv run --extra dev pytest
 uv run python market_data_demo.py   # terminal demo of the price simulator
 ```
-
-### Full app (planned, not built yet)
-
-Once the API, frontend and Docker setup are built, the app will start with:
-
-```bash
-cp .env.example .env          # add OPENROUTER_API_KEY, or set LLM_MOCK=true
-./scripts/start_mac.sh        # Windows: .\scripts\start_windows.ps1
-```
-
-and be served at http://localhost:8000. The `scripts/`, `frontend/`, `Dockerfile` and FastAPI entrypoint don't exist yet.
 
 ## Configuration
 
@@ -57,7 +73,7 @@ and be served at http://localhost:8000. The `scripts/`, `frontend/`, `Dockerfile
 backend/    FastAPI app (market data, portfolio, chat)
 frontend/   Next.js app (planned)
 planning/   Spec (PLAN.md) and agent docs
-scripts/    Docker start/stop scripts (planned)
+scripts/    Docker start/stop scripts
 test/       Playwright E2E tests (planned)
 db/         SQLite volume mount
 ```

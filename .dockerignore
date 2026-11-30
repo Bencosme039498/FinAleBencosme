@@ -1,0 +1,52 @@
+# VCS and editor/agent metadata
+.git
+.github
+.gitignore
+.claude
+.claude-plugin
+.agents
+.playwright-mcp
+independent-reviewer
+**/.vscode
+**/.idea
+
+# Secrets — injected at runtime with --env-file, never baked into the image
+.env
+**/.env
+**/.env.*
+!.env.example
+
+# Node / Next.js
+**/node_modules
+**/.next
+frontend/out
+**/npm-debug.log*
+
+# Python
+**/.venv
+**/.uv-cache
+.uv-cache
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.coverage
+**/htmlcov
+backend/static
+
+# Runtime database
+db/*.db
+db/*.db-*
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+
+# Tests and test artifacts
+test
+**/test-results
+**/playwright-report
+**/coverage
+
+# Docs not needed in the image
+planning

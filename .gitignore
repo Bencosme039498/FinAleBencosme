@@ -214,3 +214,6 @@ db/*.db-shm
 
 # Claude Code per-developer settings
 .claude/settings.local.json
+
+# Frontend build output copied into the backend for the Docker image
+backend/static/

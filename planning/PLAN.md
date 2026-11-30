@@ -620,8 +620,10 @@ This plan describes the finished product. As of 2026-11-27:
 |---|---|
 | Market data (`backend/app/market/`): simulator, Massive poller, price cache with session baseline, SSE router, `MarketTracker`, ticker validation | **Built and tested** — see `planning/MARKET_DATA_SUMMARY.md` and `backend/CLAUDE.md` |
 | `.env.example`, `db/.gitkeep`, `.gitignore` entry for `db/*.db` | **Present** |
-| FastAPI app entrypoint, database, portfolio/watchlist/chat routes | Not started. Needs `litellm` and `python-dotenv` added to `backend/pyproject.toml` |
-| `frontend/` | Not started |
-| `Dockerfile`, `docker-compose.yml`, `scripts/`, `test/` | Not started |
+| FastAPI app entrypoint, database (`app/db`), services, portfolio/watchlist/chat routes, LLM (`app/llm`) | **Built and tested** (2026-11-30) — 257 backend unit tests |
+| `frontend/` | **Built and tested** — 47 Vitest/RTL tests, static export |
+| `Dockerfile`, `docker-compose.yml`, `scripts/`, `test/` | **Built** — 16 Playwright E2E specs pass via `test/docker-compose.test.yml` |
+
+Team ownership and module interfaces: `planning/TEAM.md`. E2E issue log: `planning/E2E_ISSUES.md`. Live OpenRouter/Cerebras call not yet verified (no API key was available during the build).
 
 Review history: `planning/REVIEW.md` lists every review finding and how it was resolved.
